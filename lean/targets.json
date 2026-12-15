@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7af7860d278edfab8abe2f0b091dc283d83b2c6ce7fe371ce18f9c198759dd93",
-      "source": {
-        "revision": "efbb6fa5df7c38037a74466ffb37b700527179e0",
-        "path": "README.md",
-        "sha256": "85bd9b6b7b6cbda07a6fbffb62d6cbfa7385d3bd5f6714233356e183d856a6b6",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "The first conjecture in the Comments section. The entry title gives the sequence formula. The entry has no page numbers.",
-        "prior_credit": "Stefano Spezia posed the conjecture in the sequence entry. The Trureturing dossier records a counterexample in dimension three."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n>1$, let $M(n)$ be the $n\\times n$ matrix with one-based indices and entries\n$$\nM(n)_{ij} =\n\\begin{cases}\nij & \\text{if } i<3 \\text{ or } j<3,\\\\\n2(i+j)-4 & \\text{if } i\\ge 3 \\text{ and } j\\ge 3,\n\\end{cases}\n\\qquad 1\\le i,j\\le n.\n$$\nSet $a(n)=\\frac{(n-1)n(2n^2+4n-1)}{6}$. Is it true that for every such $n$,\n$$\n\\left|\\operatorname{tr}\\!\\left(\\bigwedge\\nolimits^2 M(n)\\right)\\right|=a(n)?\n$$\nEquivalently, the trace inside the absolute value is the sum of all principal minors of order two, or the coefficient of $x^{n-2}$ in $\\det(xI-M(n))$.",
@@ -35,7 +23,43 @@
           "title": "Spezia 关于 OEIS A330700 的二阶外幂迹猜想",
           "value": "形式化明确了条目对数列值与全部二阶主子式之和的绝对值所提出的关系，使档案所记反例可以针对同一命题核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 2 时只有乘积分支和一个主子式。n = 3 时 (3,3) 首次进入第二分支。两个阶数都满足前提并给出反例，分别是 0 ≠ 5 与 5 ≠ 29。",
+        "correspondence": {
+          "conclusion": "整个二阶外幂迹取绝对值后等于 a(n)。相同的有符号迹可由全部二阶主子式相加，或取 det(xI−M(n)) 的 x^(n−2) 系数获得。",
+          "correspondence": "Lean 以 1 < n 限定自然数矩阵阶数。Fin n 的值加一还原原矩阵下标。双和以 i.val < j.val 每对只计一次，保留子式符号。等式在和外取绝对值，右侧在有理数中精确计算原标题公式。",
+          "definitions": "M(n) 使用 1 到 n 的行列下标。任一下标小于三时条目为两下标的积，否则条目为两下标的和乘二再减四。二阶外幂采用由递增指标对给出的基，a(n) 由条目标题公式指定。",
+          "hypotheses": "n 取所有大于一的整数。矩阵和序列值依 n 唯一确定。源条目给出整数矩阵，冻结题面在有理数域表达两侧。",
+          "reviewer": "site-review-fJFtWU01M0CzZFxyTR48LqPAM7XrRcqkDGK_GEXmWIw",
+          "scope": "审查范围是永久题号 L4H-20261215-014244-2880-SpeziaPerimeterSecondExteriorTrace 的冻结修订一，对应 Spezia 的第一条猜想，外幂次数固定为二。原条目紧接着提出 k > 2 的迹消失问题，对应已有独立题号。 https://oeis.org/A330700/internal https://github.com/the-omega-institute/trureturing/blob/d42b0b4381e810d88f584f20c48f633d1a523d05/Problems/sp330700.md#L13-L33",
+          "source_statement": "Stefano Spezia 在 OEIS A330700 第 23 版评论区猜想区块第一条提出，对每个 n > 1，标题公式给出的 a(n) 等于所定义方阵的二阶外幂迹的绝对值。原文也给出特征多项式系数和二阶主子式两种等价表述。 https://oeis.org/A330700/internal"
+        },
+        "dependencies": "Target 导入 Mathlib 并开启 BigOperators，使用 Fin、矩阵、有理数、绝对值和有限和。数学对应使用楔积的有序基、二阶行列式及特征多项式展开。",
+        "domains": "矩阵阶数取整数 n ≥ 2，一基下标各取 1 到 n。有理数承载矩阵条目、主子式、有符号迹、绝对值及序列公式。",
+        "evidence": {
+          "audit_sha256": "b2ee0d96f0bbd42a4a1342b495231a74ea32c14a878dff7459b7e6ffd652952c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66fdf8f2db9f2ae2d1dc4d651aa6c59d08ba87da608d93f4e2ee3f473ad2d54f"
+        },
+        "nonvacuity": "最小阶 n = 2 即有非空矩阵和一维二阶外幂。n = 3 给出三个主子式并同时使用矩阵的两种分支。",
+        "preparer": "site-publication-efbb6fa5df7c38037a74466ffb37b700527179e0",
+        "reviewer": "site-review-fJFtWU01M0CzZFxyTR48LqPAM7XrRcqkDGK_GEXmWIw",
+        "source_sha256": "85bd9b6b7b6cbda07a6fbffb62d6cbfa7385d3bd5f6714233356e183d856a6b6",
+        "target_digest": "7af7860d278edfab8abe2f0b091dc283d83b2c6ce7fe371ce18f9c198759dd93"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "The first conjecture in the Comments section. The entry title gives the sequence formula. The entry has no page numbers.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia posed the conjecture in the sequence entry. The Trureturing dossier records a counterexample in dimension three.",
+        "revision": "efbb6fa5df7c38037a74466ffb37b700527179e0",
+        "sha256": "85bd9b6b7b6cbda07a6fbffb62d6cbfa7385d3bd5f6714233356e183d856a6b6"
+      },
+      "state": "ready",
+      "target_digest": "7af7860d278edfab8abe2f0b091dc283d83b2c6ce7fe371ce18f9c198759dd93"
     }
   }
 }
