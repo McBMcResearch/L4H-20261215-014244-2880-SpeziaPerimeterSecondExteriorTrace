@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 是最小阶数。n = 0 和 n = 1 不满足蕴含的前提，负整数也不在原题的阶数范围内。",
+      "clause": "dimension",
+      "conclusion": "任取整数 n ≥ 2，Target 都对这一阶数断言绝对二阶外幂迹等于 a(n)。",
+      "definitions": "每个大于一的整数都唯一对应一个大于一的自然数，两边的严格次序在此对应下相同。",
+      "dependencies": "自然数与整数在非负整数上的次序对应保证取值范围一致。",
+      "hypotheses": "唯一对 n 的限制是 n > 1。n 同时决定方阵的行数与列数。",
+      "nonvacuity": "n = 2 满足 1 < n，双重求和中恰有一对保留，可直接计算目标两端。",
+      "quantifiers": "源文 For n > 1 对给定条件下的每个整数矩阵阶数提出断言。Target 先全称量化自然数 n，再以 1 < n 为前提。",
+      "scope_and_credit": "README 第 5 行与 Target 第 6 行对应。量词来自 Spezia 在 A330700 评论区猜想区块第一条的开头。 https://oeis.org/A330700/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin n 的值 0 和 n−1 分别代表一基下标 1 和 n。n = 2 时只用到 1、2。",
+      "clause": "indexing",
+      "conclusion": "两个 Fin n 因子给出原题 n × n 方阵。条件 i.val < j.val 等价于 I < J，所以更换下标约定保持主子式的索引。",
+      "definitions": "对 i : Fin n，一基下标 I = i.val + 1 取遍且只取遍 1 到 n。J = j.val + 1 同理。反向以 I−1、J−1 恢复对应的有限下标。",
+      "dependencies": "用 Fin.val 的范围以及加一保持次序的性质。矩阵类型的两个相同指标保证同一对下标可用于行和列。",
+      "hypotheses": "Fin n 的值满足 0 ≤ i.val < n。两边采用同一套行列下标，并以自然次序排列。",
+      "nonvacuity": "n = 3 时有限下标 (0, 2) 对应原矩阵位置 (1, 3)。",
+      "quantifiers": "对每个允许的 n，M 的两个参数各自遍历 Fin n。其值域是有理数。",
+      "scope_and_credit": "README 第 5、12、26 行给出一基约定，Target 第 7 至 11 行将其落实。原条目使用一基矩阵记号，定版档案明示此约定。 https://oeis.org/A330700/internal https://github.com/the-omega-institute/trureturing/blob/d42b0b4381e810d88f584f20c48f633d1a523d05/Problems/sp330700.md#L19-L23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 时所有位置都走此分支。n = 3 时位置 (1, 3) 与 (3, 1) 都仍走此分支。",
+      "clause": "product-branch",
+      "conclusion": "分支返回 I × J。上下任一坐标达到阈值都不会改变另一坐标单独满足析取的效力。",
+      "definitions": "Lean 的析取 i.val + 1 < 3 ∨ j.val + 1 < 3 对应 I < 3 或 J < 3。将有限下标的自然数值嵌入有理数再加一，得到有理数形式的 I 与 J。",
+      "dependencies": "使用自然数比较与析取，以及自然数到有理数的嵌入对加法、乘法的保持。",
+      "hypotheses": "该条件包括两个下标都小于三及仅有一个下标小于三的情形。",
+      "nonvacuity": "位置 (1, 3) 取值 3。若只在两个坐标都小于三时取乘积，该位置会落入另一分支并得到 4。",
+      "quantifiers": "对任意矩阵位置，只要两个一基下标中至少一个小于三，就取乘积分支。",
+      "scope_and_credit": "README 第 9 行与 Target 第 8 至 9 行对应。矩阵的这个分支来自 Spezia 的猜想原句。 https://oeis.org/A330700/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 时该分支为空。n = 3 时首先在 (3, 3) 使用。",
+      "clause": "linear-branch",
+      "conclusion": "将有理数中的 i.val + 1、j.val + 1 识别为 I、J 后，表达式正是 2(I+J)−4。",
+      "definitions": "由自然数的线性次序，析取 I < 3 或 J < 3 不成立恰等价于 I ≥ 3 且 J ≥ 3。",
+      "dependencies": "依赖离散线性次序的阈值互补和有理数的加法、乘法、减法。",
+      "hypotheses": "当且仅当两个坐标都越过第一分支的范围时，Lean 的 else 分支适用。",
+      "nonvacuity": "位置 (3, 3) 的值为 2(3+3)−4 = 8，两个下标的乘积则为 9。",
+      "quantifiers": "对任意允许的 n 与指标，只要两个一基下标都至少为三，就取第二分支。",
+      "scope_and_credit": "README 第 10 行与 Target 第 10 至 11 行对应。A330700 猜想原句给出完整的第二分支，括号内的 A330287 是矩阵交叉引用。 https://oeis.org/A330700/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角项和反向重复对都贡献零。n = 2 时唯一主子式是整个方阵的行列式，也是 det(xI−M) 的常数项。",
+      "clause": "second-trace",
+      "conclusion": "对基向量取对角系数之和，得到二阶外幂迹，恰为 Target 对 i.val < j.val 的有符号子式求和。按列多线性展开 det(xI−M)，x^(n−2) 的贡献选两列 −M 及其余 n−2 列 xI。沿选中的单位列取行，留下相同两下标的主子式，两列的负号相消。因此该系数也等于同一个和。",
+      "definitions": "在外幂的基 e_I ∧ e_J（I < J）中，(∧²M)(e_I ∧ e_J) 的 e_I ∧ e_J 系数是 M_II M_JJ − M_IJ M_JI。这由展开 Me_I ∧ Me_J 并交换第二个楔积项得到。",
+      "dependencies": "使用外幂的递增指标基、交替双线性、二阶行列式公式、行列式按列多线性和有限和。",
+      "hypotheses": "对角元取相同的行集和列集。所有矩阵条目都在 ℚ 中，楔积双线性与交替性适用。",
+      "nonvacuity": "n = 3 时一基下标对 (1,2)、(1,3)、(2,3) 分别给出 0、−1、−4，有符号迹为 −5。",
+      "quantifiers": "在每个固定的 n 上对两个 Fin n 求和。严格条件 i.val < j.val 留下每个二元素下标集合的唯一递增代表。",
+      "scope_and_credit": "README 第 18 行与 Target 第 12 至 14 行对应。外幂迹、特征多项式系数和主子式之和三种说法均来自 Spezia 的第一条猜想。 https://oeis.org/A330700/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最早允许的 n = 2 时右端为 (1×2×15)/6 = 5。下一阶 n = 3 时为 (2×3×29)/6 = 29。",
+      "clause": "sequence-formula",
+      "conclusion": "右端逐项保留 (n−1)n、二次因子 2n²+4n−1 和分母 6。右端为正，因为 n ≥ 2 且该二次因子至少为 15。",
+      "definitions": "(n : ℚ) 将自然数嵌入有理数。乘法、平方、减法和除以 6 都在 ℚ 中解释，因而保留原式的精确值。",
+      "dependencies": "使用 ℕ 到 ℚ 的嵌入、有理数域运算及整数整除。",
+      "hypotheses": "分母为非零常数 6。n(n−1) 含因子 2。若 n ≡ 0 或 1（模 3），n(n−1) 含因子 3。若 n ≡ 2（模 3），2n²+4n−1 ≡ 0（模 3）。因此对原题阶数所得有理数是相应整数的嵌入。",
+      "nonvacuity": "5 和 29 分别与 OEIS 数据行在 n = 2 和 n = 3 处的序列值一致。",
+      "quantifiers": "对每个允许的 n，右端只依赖矩阵阶数。",
+      "scope_and_credit": "README 第 14 行与 Target 第 16 行对应。定版 OEIS 标题及 %N 行均给出此公式。 https://oeis.org/A330700/internal",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 已有非空外幂基。该阶的零迹经绝对值仍为零。n = 3 的负迹经绝对值变为正数 5。",
+      "clause": "absolute-equality",
+      "conclusion": "n = 3 时 M 的三行是 (1,2,3)、(2,4,6)、(3,6,8)。三个主子式分别为 1×4−2×2 = 0、1×8−3×3 = −1、4×8−6×6 = −4，故 |−5| = 5，而右端为 29。这给出冻结全称等式的反例。n = 2 时唯一主子式为 1×4−2×2 = 0，右端为 5，故最小允许阶数也给出反例。",
+      "definitions": "|secondTrace| 对全部有符号二阶主子式之和取有理数绝对值。它与 a(n) 在 ℚ 中比较。",
+      "dependencies": "用二阶主子式与外幂迹的恒等式、矩阵两分支和有理数绝对值及精确算术。",
+      "hypotheses": "按两个分支构造 M 后计算主子式，再在求和完成后取绝对值。每个子式的符号保留到求和。",
+      "nonvacuity": "n = 2、n = 3 都满足严格阶数前提，等式的两端均是定义良好的有理数。",
+      "quantifiers": "等式在 ∀ (n : ℕ), 1 < n → 的结论内，对每个允许的 n 都成立才算原猜想成立。",
+      "scope_and_credit": "README 第 16 行与 Target 第 15 至 16 行对应。Spezia 提出等式。Trureturing 档案的有限实验和研判表记录 n = 3 的反例，本次按冻结矩阵复算，并额外核对 n = 2。 https://oeis.org/A330700/internal https://github.com/the-omega-institute/trureturing/blob/d42b0b4381e810d88f584f20c48f633d1a523d05/Problems/sp330700.md#L65-L81",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66fdf8f2db9f2ae2d1dc4d651aa6c59d08ba87da608d93f4e2ee3f473ad2d54f",
+  "repository": "lean4human/L4H-20261215-014244-2880-SpeziaPerimeterSecondExteriorTrace",
+  "reviewer_operation": "site-review-fJFtWU01M0CzZFxyTR48LqPAM7XrRcqkDGK_GEXmWIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-014244-2880-SpeziaPerimeterSecondExteriorTrace 的冻结修订为 1。管理审查回执为 HTTP 200，正文与本地 review-context.json 相等，状态为 awaiting_review。登记及审查坐标的仓库、源提交 efbb6fa5df7c38037a74466ffb37b700527179e0 和 Target 摘要相符。README 第 1、5 至 18、22、26 行分别逐字包含登记标题、题面、来源、定义，出版实施件和登记的中英文标题、陈述、来源及定义逐项一致。冻结 Target、实施 Target 以及请求和登记中解码的 leanStatement 逐字节相等，含末尾换行。实算 SHA-256 为 7af7860d278edfab8abe2f0b091dc283d83b2c6ce7fe371ce18f9c198759dd93。\n\n固定 OEIS HTML 的实算 SHA-256 为 6d483faada896300049ff0df10760b0cac8956782b4e16ab4531b1814cc6c144，与来源清单一致。源文件第 145 行给出版次 23 及 2025 年 9 月 22 日。第 131、157 行的标题和 %N 行给出同一序列公式。第 160 至 169 行完整收录两条猜想。第 163 行明确给出 n > 1、外幂次数二、两分支矩阵、迹的绝对值及两个等价表述。第 220 行 %A 署名 Stefano Spezia，日期为 2019 年 12 月 26 日。该日期是条目署名日期，可逐字核对的措辞见于固定的 2025 年第 23 版。该版第一条自带完整矩阵公式，足以核对冻结题面。 https://oeis.org/A330700/internal\n\n定版 Trureturing 档案的实算 Git blob 为 10486719d2b221d55f13ec0a842dd128ce3cdbb9，与来源清单一致。档案第 69、80 行将三阶反例记录为有限计算。登记把原猜想与先前反例分别归功于 Stefano Spezia 和 Trureturing 档案，实施请求与登记的两条引用一致。第 166 行 k > 2 的原文另对应 L4H-20261210-233308-956D-SpeziaPerimeterHigherExteriorTraces。档案中的具名 Lean 定理覆盖该高阶命题。对本题的实施件是 Target 与出版请求，审查证据是源码静态对应及可复算的数学反例。n = 3 的反例与档案一致，n = 2 也已复算。supported 表示冻结问题忠实对应原文，原文学术猜想的全称等式由反例推翻。 https://github.com/the-omega-institute/trureturing/blob/d42b0b4381e810d88f584f20c48f633d1a523d05/Problems/sp330700.md#L13-L33 https://github.com/the-omega-institute/trureturing/blob/d42b0b4381e810d88f584f20c48f633d1a523d05/Problems/sp330700.md#L65-L81\n\n实际接受的字段和类型以指定的 remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json 核对。审核 POST 回执为 HTTP 200，后续审查状态为 submitted，披露 outcome 为 accepted。披露的 ID、对象 ID 与回执对应，后续修订从 1 变到 2 且源提交、Target 摘要相同。去除 agentDisclosure 后按键排序并紧凑序列化的 UTF-8 请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，回执正文同法所得 SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，均与披露相符。本证据沿用该已接受请求的冻结坐标、proposal 和 audit 的字段类型、双语纯文本 reading、对应的逐字证据对及 supported 和 matches 值。",
+  "source_digest": "85bd9b6b7b6cbda07a6fbffb62d6cbfa7385d3bd5f6714233356e183d856a6b6",
+  "target_id": "proposition"
+}
